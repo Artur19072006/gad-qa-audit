@@ -1,0 +1,387 @@
+{
+  "setupSmoke": {
+    "startTime": "2026-12-01T21:49:21.413Z",
+    "durationMs": 5988,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "cases": [
+      {
+        "name": "the articles API serves a seeded JSON collection @smoke",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "firefox-smoke",
+        "status": "passed"
+      }
+    ]
+  },
+  "baselineRegression": {
+    "startTime": "2026-12-01T22:00:06.631Z",
+    "durationMs": 21389,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "cases": [
+      {
+        "name": "the articles API serves a seeded JSON collection @smoke",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "article detail matches the ID and title from the collection",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a nonexistent article returns 404",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "article HEAD returns a status without a response body",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the article collection used by the UI filters by a matching title",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the UI article collection returns an empty list for an unmatched query",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the article collection returns distinct ordered pages of the selected size",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "public comment data includes an article ID and text",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the API rejects a session check without credentials",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "an incorrect password is rejected for a synthetic account",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a token obtained with valid credentials passes the session check",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "registration rejects an invalid email address",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a comment without the required body is rejected",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "an authenticated user can create, read and remove their comment",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "selecting a card displays the same article title as the API",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "next and previous page navigation changes and restores the article list",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "reducing the page size renders three article cards",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "switching title sort changes the order of the displayed results",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "searching for a visible article finds the same title",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "an unmatched article search shows no article cards",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the blog navigation opens the comments view and requests its data",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "firefox-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "an empty registration form marks required inputs",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "registration displays an error for an invalid email",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the registration form creates a synthetic account",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "invalid credentials leave the visitor on the login form",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "sign-in opens the account page and sign-out restores the guest menu",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the article list is reachable and fits the mobile viewport",
+        "project": "mobile-chromium",
+        "status": "passed"
+      },
+      {
+        "name": "an article card opens readable detail at the mobile viewport",
+        "project": "mobile-chromium",
+        "status": "passed"
+      }
+    ]
+  },
+  "baselineDefectReproduction": {
+    "startTime": "2026-12-01T22:00:29.582Z",
+    "durationMs": 1447,
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0,
+    "flaky": 0,
+    "cases": [
+      {
+        "name": "GAD-001: the documented article search route returns a matching article",
+        "project": "defect-reproduction",
+        "status": "failed"
+      },
+      {
+        "name": "GAD-001: the documented article search route returns an empty list for no match",
+        "project": "defect-reproduction",
+        "status": "failed"
+      }
+    ]
+  },
+  "patchedRegression": {
+    "startTime": "2026-12-01T22:02:08.431Z",
+    "durationMs": 17767,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "cases": [
+      {
+        "name": "the articles API serves a seeded JSON collection @smoke",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "article detail matches the ID and title from the collection",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a nonexistent article returns 404",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "article HEAD returns a status without a response body",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the article collection used by the UI filters by a matching title",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the UI article collection returns an empty list for an unmatched query",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the article collection returns distinct ordered pages of the selected size",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "public comment data includes an article ID and text",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "the API rejects a session check without credentials",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "an incorrect password is rejected for a synthetic account",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a token obtained with valid credentials passes the session check",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "registration rejects an invalid email address",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "a comment without the required body is rejected",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "an authenticated user can create, read and remove their comment",
+        "project": "api",
+        "status": "passed"
+      },
+      {
+        "name": "selecting a card displays the same article title as the API",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "next and previous page navigation changes and restores the article list",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "reducing the page size renders three article cards",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "switching title sort changes the order of the displayed results",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "searching for a visible article finds the same title",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "an unmatched article search shows no article cards",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the blog navigation opens the comments view and requests its data",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the GAD home page renders @smoke",
+        "project": "firefox-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "an empty registration form marks required inputs",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "registration displays an error for an invalid email",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the registration form creates a synthetic account",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "invalid credentials leave the visitor on the login form",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "sign-in opens the account page and sign-out restores the guest menu",
+        "project": "chromium",
+        "status": "passed"
+      },
+      {
+        "name": "the article list is reachable and fits the mobile viewport",
+        "project": "mobile-chromium",
+        "status": "passed"
+      },
+      {
+        "name": "an article card opens readable detail at the mobile viewport",
+        "project": "mobile-chromium",
+        "status": "passed"
+      }
+    ]
+  },
+  "patchedDefectReproduction": {
+    "startTime": "2026-12-01T22:02:06.097Z",
+    "durationMs": 815,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "cases": [
+      {
+        "name": "GAD-001: the documented article search route returns a matching article",
+        "project": "defect-reproduction",
+        "status": "passed"
+      },
+      {
+        "name": "GAD-001: the documented article search route returns an empty list for no match",
+        "project": "defect-reproduction",
+        "status": "passed"
+      }
+    ]
+  }
+}

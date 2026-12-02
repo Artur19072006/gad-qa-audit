@@ -1,0 +1,84 @@
+{
+  "defect": "GAD-001",
+  "client": "Node fetch",
+  "targets": {
+    "baseline": {
+      "seed": {
+        "status": 200,
+        "id": 1
+      },
+      "match": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "query": "exact seeded title",
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "body": {}
+      },
+      "noMatch": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "query": "unmatched synthetic text",
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "body": {}
+      },
+      "collectionControl": {
+        "method": "GET",
+        "path": "/api/articles",
+        "query": "exact seeded title",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "articleIds": [
+            1
+          ],
+          "includesSeed": true
+        }
+      }
+    },
+    "patched": {
+      "seed": {
+        "status": 200,
+        "id": 1
+      },
+      "match": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "query": "exact seeded title",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "articleIds": [
+            1
+          ],
+          "includesSeed": true
+        }
+      },
+      "noMatch": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "query": "unmatched synthetic text",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "articleIds": [],
+          "includesSeed": false
+        }
+      },
+      "collectionControl": {
+        "method": "GET",
+        "path": "/api/articles",
+        "query": "exact seeded title",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "articleIds": [
+            1
+          ],
+          "includesSeed": true
+        }
+      }
+    }
+  }
+}

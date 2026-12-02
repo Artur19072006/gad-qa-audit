@@ -1,0 +1,7 @@
+node_modules/
+.env
+.pdf-deps/
+reports/local/
+evidence/local/
+test-results/
+playwright-report/

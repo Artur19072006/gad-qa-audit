@@ -1,0 +1,22 @@
+{
+  "name": "gad-qa-audit",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:known": "playwright test --config playwright.known.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check *.ts tests scripts .github/workflows",
+    "report": "playwright show-report reports/local/regression/html"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "prettier": "3.8.1",
+    "typescript": "6.0.3"
+  }
+}

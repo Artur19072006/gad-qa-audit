@@ -1,0 +1,59 @@
+name: GAD regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24.16.0"
+          cache: npm
+      - name: Install QA dependencies and browsers
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps firefox
+      - name: Start pinned GAD on loopback
+        run: |
+          source_path="$RUNNER_TEMP/gad-source"
+          ref=47886e828f20630c9abc406c8496339afed146e8
+          git init "$source_path"
+          git -C "$source_path" fetch --depth 1 https://github.com/jaktestowac/gad-gui-api-demo.git "$ref"
+          git -C "$source_path" checkout --detach FETCH_HEAD
+          test "$(git -C "$source_path" rev-parse HEAD)" = "$ref"
+          docker build -f infra/Dockerfile -t gad-ci:2.9.1 "$source_path"
+          docker run -d --name gad-ci -p 127.0.0.1:3300:3000 gad-ci:2.9.1
+          for attempt in {1..60}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:3300/api/articles -o /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs --tail 60 gad-ci
+          exit 1
+      - name: Type-check, lint and run regression
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: playwright-regression
+          path: reports/local/regression/
+          if-no-files-found: ignore
+      - name: Remove the job container
+        if: always()
+        run: docker rm -f gad-ci || true
