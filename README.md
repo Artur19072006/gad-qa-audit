@@ -36,7 +36,7 @@ Use `npm run test:smoke` for the short availability check. Use `npm run test:kno
 - [Test plan](docs/test-plan.md), [executed cases](docs/test-cases.md), and [observations](docs/observations.md)
 - [Defect index](bug-reports/README.md), [sanitized HTTP evidence](evidence/GAD-001-response.json), and [root cause and regression](docs/root-cause.md)
 - `tests/api`, `tests/ui`, and `tests/mobile` for the standard gate, and `tests/known-defects` for the separate reproduction suite
-- [GitHub Actions workflow](.github/workflows/qa.yml) for the standard gate. This workflow has been prepared locally. Hosted CI has no execution result.
+- The standard regression gate also runs on GitHub Actions. The audit metrics above record the local runs. [Workflow](.github/workflows/qa.yml) · [Hosted run results](https://github.com/Artur19072006/gad-qa-audit/actions/workflows/qa.yml)
 
 ## Upstream and boundaries
 

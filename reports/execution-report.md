@@ -19,7 +19,7 @@ The 35 exploratory scenarios are counted separately from automation and smoke. T
 - During setup, the first smoke run met a stopped container. GAD's package check required installed packages in its runtime filesystem. Installing from the lockfile in the container before `npm run start` resolved it. Once the service was up, the UI smoke locator was updated to match the rendered article-card accessible name, after which all three smoke runs passed together. Earlier raw smoke outputs are retained under `reports/local/setup/`.
 - The Playwright JSON and HTML for the baseline gate are under `reports/local/regression/`. The matching baseline failures are under `reports/local/known-defects/`. The two patched reports are under `reports/local/patched/`.
 - After a clean `npm ci`, TypeScript and Prettier checks passed. Another baseline run produced 30 standard passes and the same two GAD-001 failures. This review run is retained separately under `reports/local/review/`.
-- The workflow was prepared for GitHub Actions and reviewed locally. There are no hosted CI results.
+- The historical totals in this report come from local runs. Published CI runs appear in the [GAD regression workflow history](https://github.com/Artur19072006/gad-qa-audit/actions/workflows/qa.yml).
 - The audit used scoped browser automation and local HTTP, followed by targeted source inspection for GAD-001. It leaves all untested modules outside the coverage claim.
 
 ## Commands executed
